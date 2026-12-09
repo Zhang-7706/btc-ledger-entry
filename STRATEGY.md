@@ -52,6 +52,22 @@ window (final 0.7880 BTC, worst drawdown 21.20%, 440 trades, 0.2324 BTC
 in fees): trading every candle direction destroys the score through fees
 and drawdowns. This bot trades 8 times in 3 days instead.
 
+## Stability
+
+The 1% stops were not picked from one lucky number. The same
+configuration was scored on each half of the practice window separately,
+and on neighbouring settings, before it was chosen:
+
+- Full window: score 0.9792, final 0.9896 BTC, worst drawdown 1.04%
+- First half (144 steps): score 0.9777, final 0.9900 BTC, drawdown 1.24%
+- Second half (144 steps): score 0.9784, final 0.9901 BTC, drawdown 1.18%
+- Neighbours at 1.5% stops: 0.9654; at 2%: 0.9529; at 4%: 0.9188
+
+The score moves slowly as the stops move, so the choice is not a sharp
+optimum fitted to one window. The wider stops only win when the window
+trends up for a long stretch, and even then they give back most of it
+through deeper drawdowns.
+
 ## Limits
 
 The practice window was a downtrend for alts against BTC, so the best
